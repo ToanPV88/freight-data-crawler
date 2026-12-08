@@ -17,7 +17,7 @@ GitHub Actions (ubuntu-latest, chạy tay / lịch)            Website (Cloudfla
 
 - **Website là nguồn sự thật**: chống trùng cuối cùng, lưu trữ, thông báo, checkpoint. Crawler không có quyền database, không có token Telegram/Cloudflare.
 - Website không polling crawler; crawler đẩy dữ liệu ngay sau khi thu.
-- Website tái dùng chức năng sẵn có: danh sách "Tin cần xe" trong trang quản trị (lọc, trả lời soạn sẵn, "Tin bị loại"), bot Telegram, bảng lịch sử quét, lịch Cron của Worker.
+- Website tái dùng chức năng sẵn có: danh sách "Tin cần xe" trong trang quản trị (lọc, trả lời soạn sẵn), bot Telegram, bảng lịch sử quét, lịch Cron của Worker.
 
 ## Thành phần trong repo
 
