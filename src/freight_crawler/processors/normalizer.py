@@ -49,7 +49,7 @@ _EXTRA_ALIASES = {
 
 @lru_cache(maxsize=1)
 def _province_index() -> tuple[dict[str, str], list[tuple[str, str]]]:
-    data = json.loads(resources.files("freight_crawler.data").joinpath("provinces.json").read_text("utf-8"))
+    data = json.loads(resources.files("freight_crawler").joinpath("data/provinces.json").read_text("utf-8"))
     exact: dict[str, str] = {}
     for p in data["provinces"]:
         names = [p["name"], *p["aliases"], *_EXTRA_ALIASES.get(p["id"], [])]
