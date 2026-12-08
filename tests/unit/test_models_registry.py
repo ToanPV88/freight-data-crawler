@@ -35,12 +35,15 @@ def test_lead_api_item_has_no_nulls_and_unknowns_stay_null():
 def test_repository_registry_is_valid_and_safe():
     reg = SourceRegistry.from_yaml(ROOT / "config" / "sources.yaml")
     enabled = reg.enabled()
-    assert [s.source_id for s in enabled] == ["example"]  # nothing real is enabled by default
+    assert [s.source_id for s in enabled] == ["example", "vinacomin_bidding"]
     assert all(s.schedule == "manual" for s in reg.all())  # no automatic schedule yet
     for s in reg.all():
         if s.implementation_status in ("NOT_PERMITTED", "BLOCKED"):
             assert s.adapter is None  # no adapter for sources we may not access
-    SourceRegistry.adapter_class(reg.get("example"))
+        if s.enabled:
+            assert s.access_permission in ("ALLOWED", "ALLOWED_WITH_LIMITS")
+        if s.adapter:
+            SourceRegistry.adapter_class(s)
 
 
 def test_registry_refuses_unsafe_configs():
