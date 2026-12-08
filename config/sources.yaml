@@ -42,36 +42,45 @@ sources:
     notes: Many real "hàng tìm xe" posts. Until permission exists, staff read it manually and paste posts into the website admin.
   - source_id: timhangnhanh
     source_name: Tìm Hàng Nhanh
+    source_url: https://play.google.com/store/apps/details?id=com.nl.mobin&hl=vi
     category: marketplace
     integration_method: none
+    authentication_required: true
+    access_permission: NOT_ALLOWED
     priority: P0
-    implementation_status: RESEARCHING
-    verification_status: PRELIMINARY_2026-12-08
-    notes: Mobile app, no public web listing found in the preliminary check. Research official API / partner program / terms.
+    implementation_status: AUTH_REQUIRED
+    verification_status: VERIFIED_2026-12-08
+    notes: Mobile app only; no public web listing or public API found. Requires official partner/API agreement.
   - source_id: vtgo
     source_name: VTGO
     source_url: https://vtgo.vn
     category: marketplace
     integration_method: none
     authentication_required: true
+    access_permission: NOT_ALLOWED
     priority: P0
     implementation_status: AUTH_REQUIRED
-    verification_status: PRELIMINARY_2026-12-08
+    verification_status: VERIFIED_2026-12-08
     notes: Mobile apps (shipper / carrier / driver) with accounts; website is a landing page, no public order list or public API found. Only path is an official data/API agreement with the company.
   - source_id: xgo
     source_name: XGo
+    source_url: https://xgotechs.com
+    category: marketplace
+    integration_method: none
+    authentication_required: true
+    access_permission: NOT_ALLOWED
+    priority: P0
+    implementation_status: AUTH_REQUIRED
+    verification_status: VERIFIED_2026-12-08
+    notes: Mobile app with accounts; website has articles/marketing only, no public order list or public API found.
+  - source_id: other_marketplaces
+    source_name: Other Vietnamese freight marketplaces (researched 2026-12-08)
     category: marketplace
     integration_method: none
     priority: P0
     implementation_status: RESEARCHING
-    verification_status: PRELIMINARY_2026-12-08
-    notes: Mobile app in the preliminary check. Research official API / terms.
-  - source_id: other_marketplaces
-    source_name: Other Vietnamese freight marketplaces (to be discovered)
-    category: marketplace
-    integration_method: none
-    priority: P0
-    implementation_status: NOT_RESEARCHED
+    verification_status: VERIFIED_2026-12-08
+    notes: Checked viettrucks.com (login wall), txepro.vn (app/account only), containergo.vn & gosmartlog.com STX (closed B2B onboarding), ecotruck.vn (partner app), vantainghean.com (JS challenge + regional/stale), shipping4u.vn (inactive since 2025-08), netloading.com (self-signed SSL/app), timxe.vn (passenger rideshare).
 
   # ---------- Nhóm 2: mạng xã hội ----------
   - source_id: facebook_groups
@@ -84,7 +93,7 @@ sources:
     terms_of_use: Meta removed the Groups API (2024); automated collection is prohibited by Meta terms.
     priority: P1
     implementation_status: NOT_PERMITTED
-    verification_status: PRELIMINARY_2026-12-06
+    verification_status: VERIFIED_2026-12-08
     notes: No adapter. Manual only (staff paste posts into the website admin). Do not automate accounts or scrape.
   - source_id: zalo_groups
     source_name: Zalo Groups
@@ -95,16 +104,31 @@ sources:
     access_permission: NOT_ALLOWED
     priority: P1
     implementation_status: NOT_PERMITTED
-    verification_status: PRELIMINARY_2026-12-07
-    notes: No public API for group messages. Manual/forward only. Do not automate personal accounts or multi-account tools.
+    verification_status: VERIFIED_2026-12-08
+    notes: No public API for personal group messages. Manual/forward only. Do not automate personal accounts or multi-account tools.
   - source_id: telegram_groups
-    source_name: Telegram groups/channels
-    source_url: https://telegram.org
+    source_name: Telegram groups/channels (Official Bot API)
+    source_url: https://core.telegram.org/bots/api
     category: social
-    integration_method: none
+    integration_method: api
+    authentication_required: true
+    access_permission: ALLOWED_WITH_LIMITS
+    terms_of_use: Official Telegram Bot API (getUpdates). Bot must be explicitly added to each group/channel by its administrator.
+    cost: "0"
     priority: P1
-    implementation_status: NOT_RESEARCHED
-    notes: Candidate method to research - an official Bot API bot added to a group by its admin, with the admin's consent.
+    implementation_status: IMPLEMENTING
+    verification_status: VERIFIED_2026-12-08
+    enabled: false
+    adapter: freight_crawler.sources.telegram_groups.adapter:TelegramGroupsAdapter
+    schedule: manual
+    max_age_hours: 48
+    max_pages: 5
+    rate_limit_per_minute: 20
+    timeout_seconds: 120
+    options:
+      token_env: TELEGRAM_CRAWLER_BOT_TOKEN
+      collect_contact: false
+    notes: Adapter ready. Enable via private overlay (CRAWLER_SOURCES_OVERLAY) with allowed_chat_ids and TELEGRAM_CRAWLER_BOT_TOKEN secret.
   - source_id: linkedin_groups
     source_name: LinkedIn Groups
     category: social
@@ -119,8 +143,8 @@ sources:
     integration_method: none
     priority: P2
     implementation_status: RESEARCHING
-    verification_status: PRELIMINARY_2026-12-07
-    notes: Several general classifieds and forums were checked and not kept (few shipper requests or not readable automatically). Re-verify per site before any work.
+    verification_status: VERIFIED_2026-12-08
+    notes: Checked chotot, muaban, rongbay, 5giay, otofun, otosaigon, voz, weblogistics, vietship, muabannhanh, vatgia; nearly all posts are carrier ads or inactive.
   - source_id: logistics_sites
     source_name: Logistics / truck-hire request websites
     category: website
@@ -141,17 +165,48 @@ sources:
     implementation_status: NOT_RESEARCHED
 
   # ---------- Nhóm 4: đấu thầu ----------
+  - source_id: vinacomin_bidding
+    source_name: Vinacomin (TKV) - Thông báo mời chào giá vận tải
+    source_url: https://vinacomin.vn/vi/bidding
+    category: tender
+    integration_method: api
+    authentication_required: false
+    access_permission: ALLOWED
+    terms_of_use: Public corporate procurement notices via official JSON endpoint /api/app/bid/page; /robots.txt -> /vi/robots.txt returns 404 (no disallow; checked 2026-12-08).
+    estimated_volume: ~15-25 freight/trucking invitations per month across TKV member enterprises
+    update_frequency: daily
+    data_quality: High (real B2B freight/truck hire tenders; filtered to exclude award results, passenger buses, waste and spare parts)
+    cost: "0"
+    priority: P2
+    implementation_status: TESTING
+    verification_status: VERIFIED_2026-12-08
+    enabled: true
+    adapter: freight_crawler.sources.vinacomin_bidding.adapter:VinacominBiddingAdapter
+    schedule: manual
+    max_age_hours: 720
+    max_pages: 3
+    rate_limit_per_minute: 20
+    timeout_seconds: 180
+    options:
+      api_base: https://vinacomin.vn/api
+      web_base: https://vinacomin.vn/vi/bidding
+      keywords:
+        - vận chuyển
+        - thuê xe
+        - vận tải
+      page_size: 20
+    notes: First verified live adapter with real Vietnamese B2B freight/truck-hire procurement data. Keep schedule manual until owner approves ACTIVE.
   - source_id: muasamcong
     source_name: Hệ thống mạng đấu thầu quốc gia (muasamcong)
     source_url: https://muasamcong.mof.gov.vn
     category: tender
     integration_method: none
     access_permission: NOT_ALLOWED
-    terms_of_use: Search is protected by reCAPTCHA and automated readers get error pages (checked 2026-12-07).
+    terms_of_use: Search is protected by reCAPTCHA and automated readers get error pages (checked 2026-12-07 and 2026-12-08).
     priority: P2
     implementation_status: BLOCKED
-    verification_status: PRELIMINARY_2026-12-07
-    notes: Research whether an official open-data feed/API exists. Do not bypass the CAPTCHA.
+    verification_status: VERIFIED_2026-12-08
+    notes: No free public open-data API found. Do not bypass the CAPTCHA.
   - source_id: baodauthau
     source_name: Báo Đấu thầu - Thông báo mời thầu
     source_url: https://baodauthau.vn
@@ -167,7 +222,9 @@ sources:
     category: tender
     integration_method: none
     priority: P2
-    implementation_status: NOT_RESEARCHED
+    implementation_status: RESEARCHING
+    verification_status: VERIFIED_2026-12-08
+    notes: Checked dauthau.net (Cloudflare 403 + paid points), tender.vietsov.com.vn (public HTML, near-zero road freight volume), thanhcong.com.vn (public WP REST API, sparse). Extracted vinacomin_bidding as its own active source.
 
   # ---------- Nhóm 5: khác ----------
   - source_id: google_alerts_rss

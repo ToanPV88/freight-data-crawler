@@ -1,0 +1,75 @@
+{
+  "code": 0,
+  "msg": null,
+  "data": {
+    "totalElements": 6,
+    "totalPages": 1,
+    "content": [
+      {
+        "bidInfoId": "900101",
+        "cateDictItem": "Gói dịch vụ",
+        "enterpriseName": "Công ty Vật tư Mẫu Thái Bình",
+        "typeDictItem": "Thông báo mời chào hàng cạnh tranh",
+        "name": "Thuê xe tải 8 tấn vận chuyển sản phẩm từ Thái Bình đi Hải Phòng năm 2027",
+        "publishTime": "2026-12-07 10:15:00",
+        "endTime": "2026-12-20 17:00:00",
+        "filePaths": [
+          {
+            "name": "HSMCG-van-chuyen-mau.pdf",
+            "path": "https://vinacomin.example.test/files/hsmcg-900101.pdf"
+          }
+        ]
+      },
+      {
+        "bidInfoId": "900102",
+        "cateDictItem": "Gói dịch vụ",
+        "enterpriseName": "Công ty Khoáng sản Mẫu Đắk Nông",
+        "typeDictItem": "Thông báo mời chào giá",
+        "name": "Thuê dịch vụ vận tải hàng hóa vật tư nội bộ năm 2027",
+        "publishTime": "2026-12-06 09:00:00",
+        "endTime": null,
+        "filePaths": []
+      },
+      {
+        "bidInfoId": "900103",
+        "cateDictItem": "Gói dịch vụ",
+        "enterpriseName": "Công ty Mẫu Quảng Ninh",
+        "typeDictItem": "Thông báo kết quả lựa chọn nhà cung cấp",
+        "name": "Thuê xe tải vận chuyển hàng hóa năm 2027",
+        "publishTime": "2026-12-07 08:30:00",
+        "endTime": null,
+        "filePaths": []
+      },
+      {
+        "bidInfoId": "900104",
+        "cateDictItem": "Gói dịch vụ",
+        "enterpriseName": "Công ty Mẫu Lào Cai",
+        "typeDictItem": "Thông báo mời chào giá",
+        "name": "Thuê xe ca đưa đón công nhân viên năm 2027",
+        "publishTime": "2026-12-07 08:00:00",
+        "endTime": null,
+        "filePaths": []
+      },
+      {
+        "bidInfoId": "900105",
+        "cateDictItem": "Đơn hàng",
+        "enterpriseName": "Công ty Mẫu Bắc Bộ",
+        "typeDictItem": "Thông báo mời chào giá",
+        "name": "Cung cấp vật tư phụ tùng sửa chữa xe máy vận tải năm 2027",
+        "publishTime": "2026-12-07 07:30:00",
+        "endTime": null,
+        "filePaths": []
+      },
+      {
+        "bidInfoId": "900106",
+        "cateDictItem": "Gói dịch vụ",
+        "enterpriseName": "Công ty Mẫu Lâm Đồng",
+        "typeDictItem": "Thư mời báo giá",
+        "name": "Thu gom, vận chuyển và xử lý chất thải rắn công nghiệp năm 2027",
+        "publishTime": "2026-12-07 07:00:00",
+        "endTime": null,
+        "filePaths": []
+      }
+    ]
+  }
+}

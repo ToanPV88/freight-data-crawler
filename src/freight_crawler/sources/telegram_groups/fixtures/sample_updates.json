@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "update_id": 500001,
+      "message": {
+        "message_id": 101,
+        "date": 1796700000,
+        "chat": {
+          "id": -1001234567890,
+          "title": "Nhom Van Tai Mau",
+          "type": "supergroup",
+          "username": "nhom_van_tai_mau"
+        },
+        "from": {
+          "id": 11111,
+          "first_name": "Nguyen",
+          "last_name": "Mau"
+        },
+        "text": "Can tim xe tai 8 tan cho hang 6 tan bao bi tu Bac Ninh di Da Nang gap trong ngay"
+      }
+    },
+    {
+      "update_id": 500002,
+      "message": {
+        "message_id": 102,
+        "date": 1796700300,
+        "chat": {
+          "id": -1001234567890,
+          "title": "Nhom Van Tai Mau",
+          "type": "supergroup",
+          "username": "nhom_van_tai_mau"
+        },
+        "text": "Dich vu van chuyen gia re uy tin toan quoc lien he ngay"
+      }
+    },
+    {
+      "update_id": 500003,
+      "message": {
+        "message_id": 103,
+        "date": 1796700600,
+        "chat": {
+          "id": -1009999999999,
+          "title": "Nhom Khong Cho Phep",
+          "type": "supergroup"
+        },
+        "text": "Can xe 5 tan Ha Noi di Hai Phong"
+      }
+    }
+  ]
+}
