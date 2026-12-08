@@ -1,0 +1,78 @@
+name: Crawl
+# Production crawler. Runs only from main, only on manual dispatch for now.
+# Automatic schedule: add it only after a real adapter is ACTIVE (see docs/CODEX_HANDOVER.md "Bật lịch tự động").
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "source_id (or comma-separated list). Ignored when all_enabled is true."
+        default: example
+      all_enabled:
+        description: Run all enabled sources
+        type: boolean
+        default: false
+      dry_run:
+        description: "Dry-run: the API validates but writes nothing"
+        type: boolean
+        default: true
+  # schedule:
+  #   - cron: "*/5 * * * *"   # tick; 'due' decides which ACTIVE sources run (5/10/15/30/60 min, daily)
+permissions:
+  contents: read
+concurrency:
+  # never two runs of the same selection at once (each source also has an optimistic checkpoint lock in the API)
+  group: crawl-${{ inputs.all_enabled && 'all' || inputs.source || 'scheduled' }}
+  cancel-in-progress: false
+jobs:
+  crawl:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt && pip install --no-deps -e .
+      - name: Select sources
+        id: plan
+        env:
+          SOURCE: ${{ inputs.source }}
+          ALL: ${{ inputs.all_enabled }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            due=$(python -m freight_crawler due | python -c "import sys,json; print(','.join(json.load(sys.stdin)))")
+            echo "args=--source $due" >> "$GITHUB_OUTPUT"; echo "skip=$([ -z "$due" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+            echo "browser=$([ -n "$due" ] && python -m freight_crawler needs-browser --source "$due" || echo false)" >> "$GITHUB_OUTPUT"
+          elif [ "$ALL" = "true" ]; then
+            echo "args=--all-enabled" >> "$GITHUB_OUTPUT"; echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "browser=$(python -m freight_crawler needs-browser --all-enabled)" >> "$GITHUB_OUTPUT"
+          else
+            case "$SOURCE" in *[!a-z0-9_,-]*|"") echo "::error::invalid source"; exit 1;; esac
+            echo "args=--source $SOURCE" >> "$GITHUB_OUTPUT"; echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "browser=$(python -m freight_crawler needs-browser --source "$SOURCE")" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install Playwright (only if a selected source needs it)
+        if: steps.plan.outputs.browser == 'true' && steps.plan.outputs.skip != 'true'
+        run: pip install "playwright>=1.49,<2" && python -m playwright install --with-deps chromium
+      - name: Run crawler
+        if: steps.plan.outputs.skip != 'true'
+        env:
+          FREIGHT_API_BASE_URL: ${{ secrets.FREIGHT_API_BASE_URL }}
+          FREIGHT_API_KEY: ${{ secrets.FREIGHT_API_KEY }}
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+          ARGS: ${{ steps.plan.outputs.args }}
+        run: |
+          extra=""
+          [ "$DRY_RUN" = "true" ] && extra="--dry-run"
+          if [ -z "$FREIGHT_API_BASE_URL" ] || [ -z "$FREIGHT_API_KEY" ]; then
+            echo "::warning::FREIGHT_API_BASE_URL / FREIGHT_API_KEY not set: offline dry-run only"
+            extra="--dry-run --offline"
+          fi
+          # shellcheck disable=SC2086
+          python -m freight_crawler run $ARGS $extra

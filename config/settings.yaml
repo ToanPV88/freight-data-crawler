@@ -1,0 +1,9 @@
+# Public defaults. Secrets come ONLY from environment variables / GitHub Secrets:
+#   FREIGHT_API_BASE_URL, FREIGHT_API_KEY
+api_timeout_seconds: 30
+api_batch_size: 50          # API max is 100
+max_parallel_sources: 3
+item_retry_rounds: 2        # re-send only items the API marked retryable
+log_level: INFO
+sources_file: config/sources.yaml
+# Private overrides (non-public URLs/options) go in a file NOT committed, path via env CRAWLER_SOURCES_OVERLAY.

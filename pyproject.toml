@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freight-data-crawler"
+version = "0.1.0"
+description = "Source-adapter framework that collects public freight requests and sends them to an internal REST API."
+requires-python = ">=3.12"
+readme = "README.md"
+# No license chosen yet: see README "License".
+dependencies = [
+  "httpx>=0.28,<0.30",
+  "pydantic>=2.10,<3",
+  "PyYAML>=6.0,<7",
+  "beautifulsoup4>=4.12,<5",
+  "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "respx>=0.22,<0.24", "ruff>=0.15,<0.18"]
+# Only for sources that are verified to allow automated access AND need JavaScript rendering.
+browser = ["playwright>=1.49,<2"]
+
+[project.scripts]
+freight-crawler = "freight_crawler.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+freight_crawler = ["data/*.json", "sources/*/fixtures/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC"]
+ignore = ["S101", "UP047"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106"]
+"src/freight_crawler/main.py" = ["ASYNC230", "ASYNC240"]  # CLI writes a tiny summary file once at the end
