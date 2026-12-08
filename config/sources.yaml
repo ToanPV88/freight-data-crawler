@@ -50,10 +50,14 @@ sources:
     notes: Mobile app, no public web listing found in the preliminary check. Research official API / partner program / terms.
   - source_id: vtgo
     source_name: VTGO
+    source_url: https://vtgo.vn
     category: marketplace
     integration_method: none
+    authentication_required: true
     priority: P0
-    implementation_status: NOT_RESEARCHED
+    implementation_status: AUTH_REQUIRED
+    verification_status: PRELIMINARY_2026-12-08
+    notes: Mobile apps (shipper / carrier / driver) with accounts; website is a landing page, no public order list or public API found. Only path is an official data/API agreement with the company.
   - source_id: xgo
     source_name: XGo
     category: marketplace
