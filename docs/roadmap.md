@@ -1,4 +1,4 @@
-# Lộ trình / backlog cho Codex
+# Lộ trình / backlog cho agent phát triển
 
 Ưu tiên nguồn mang lại **khách hàng thật** (chủ hàng cần xe), không chạy theo số crawler hay số bài. Mỗi mục có issue tương ứng trên GitHub (nhãn `P0`…`P3`).
 

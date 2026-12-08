@@ -1,6 +1,6 @@
-# AGENTS.md — hướng dẫn cho Codex và các agent lập trình
+# AGENTS.md — hướng dẫn cho mọi agent lập trình (Antigravity, Codex, Claude Code…)
 
-Đọc file này trước khi sửa bất cứ thứ gì. Chi tiết: [docs/CODEX_HANDOVER.md](docs/CODEX_HANDOVER.md) (bắt đầu ở đây), [docs/source-adapter-guide.md](docs/source-adapter-guide.md), [docs/api-contract.md](docs/api-contract.md).
+Đọc file này trước khi sửa bất cứ thứ gì. Chi tiết: [docs/HANDOVER.md](docs/HANDOVER.md) (bắt đầu ở đây), [docs/source-adapter-guide.md](docs/source-adapter-guide.md), [docs/api-contract.md](docs/api-contract.md).
 
 ## 1. Dự án là gì
 

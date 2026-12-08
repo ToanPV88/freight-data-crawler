@@ -15,9 +15,9 @@ Chỉ `ACCESS_VERIFIED`…`ACTIVE` được bật (`enabled`); chỉ `ACTIVE` đ
 |---|---|---|---|
 | example | test | TESTING | Dữ liệu giả lập, mẫu cho adapter |
 | xetimhang | Sàn vận tải | NOT_PERMITTED | robots.txt cấm agent tự động (2026-12-07). Nhiều tin hàng tìm xe thật → nên xin API/cho phép |
-| timhangnhanh | Sàn vận tải | RESEARCHING | Sơ bộ: ứng dụng di động, chưa thấy trang web công khai |
+| timhangnhanh | Sàn vận tải | AUTH_REQUIRED | Sơ bộ 2026-12-08: app có tài khoản, không có danh sách tin công khai hay API công khai. Chỉ còn cách xin API/thỏa thuận dữ liệu |
 | vtgo | Sàn vận tải | AUTH_REQUIRED | Sơ bộ 2026-12-08: app có tài khoản (chủ hàng/chủ xe/lái xe), web chỉ giới thiệu, không có danh sách đơn công khai hay API công khai. Chỉ còn cách xin API/thỏa thuận dữ liệu |
-| xgo | Sàn vận tải | RESEARCHING | Sơ bộ: ứng dụng di động |
+| xgo | Sàn vận tải | AUTH_REQUIRED | Sơ bộ 2026-12-08: app có tài khoản, không có danh sách tin công khai hay API công khai. Chỉ còn cách xin API/thỏa thuận dữ liệu |
 | other_marketplaces | Sàn vận tải | NOT_RESEARCHED | Tìm thêm sàn khác |
 | facebook_groups | Mạng xã hội | NOT_PERMITTED | Meta bỏ Groups API (2024); điều khoản cấm thu thập tự động. Nhập tay |
 | zalo_groups | Mạng xã hội | NOT_PERMITTED | Không có API đọc tin nhóm. Nhập tay/chuyển tiếp |

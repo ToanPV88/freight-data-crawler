@@ -5,7 +5,7 @@
 # - schedule other than "manual" only for ACTIVE sources.
 # - Closed groups, strategic sources and production-only settings must NOT be listed here: use the private overlay
 #   file (env CRAWLER_SOURCES_OVERLAY), kept outside Git.
-# - verification_status "PRELIMINARY_YYYY-MM-DD" = quick manual check by the website team; Codex must re-verify.
+# - verification_status "PRELIMINARY_YYYY-MM-DD" = quick manual check by the website team; the next agent must re-verify.
 sources:
   - source_id: example
     source_name: Example (synthetic data)
@@ -26,7 +26,7 @@ sources:
     max_pages: 5
     rate_limit_per_minute: 60
     timeout_seconds: 120
-    notes: Reference adapter for Codex. Never counts as a real integration.
+    notes: Reference adapter for new sources. Never counts as a real integration.
 
   # ---------- Nhóm 1: sàn giao dịch vận tải ----------
   - source_id: xetimhang
@@ -45,9 +45,10 @@ sources:
     category: marketplace
     integration_method: none
     priority: P0
-    implementation_status: RESEARCHING
+    authentication_required: true
+    implementation_status: AUTH_REQUIRED
     verification_status: PRELIMINARY_2026-12-08
-    notes: Mobile app, no public web listing found in the preliminary check. Research official API / partner program / terms.
+    notes: Mobile app with accounts; no public web listing or public API found (2026-12-08). Only path is an official API / data agreement with the company.
   - source_id: vtgo
     source_name: VTGO
     source_url: https://vtgo.vn
@@ -63,9 +64,10 @@ sources:
     category: marketplace
     integration_method: none
     priority: P0
-    implementation_status: RESEARCHING
+    authentication_required: true
+    implementation_status: AUTH_REQUIRED
     verification_status: PRELIMINARY_2026-12-08
-    notes: Mobile app in the preliminary check. Research official API / terms.
+    notes: Mobile app with accounts; no public web listing or public API found (2026-12-08). Only path is an official API / data agreement with the company.
   - source_id: other_marketplaces
     source_name: Other Vietnamese freight marketplaces (to be discovered)
     category: marketplace
