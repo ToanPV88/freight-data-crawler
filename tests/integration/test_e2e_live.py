@@ -10,10 +10,10 @@ import os
 import uuid
 
 import pytest
+from tests.conftest import run
 
 from freight_crawler.clients.freight_api_client import FreightApiClient
 from freight_crawler.core.retry import PermanentError
-from tests.conftest import run
 
 BASE, KEY = os.environ.get("E2E_API_BASE_URL"), os.environ.get("E2E_API_KEY")
 pytestmark = pytest.mark.skipif(not (BASE and KEY), reason="E2E_API_BASE_URL / E2E_API_KEY not set")
