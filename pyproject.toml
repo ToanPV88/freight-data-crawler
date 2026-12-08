@@ -33,7 +33,7 @@ freight_crawler = ["data/*.json", "sources/*/fixtures/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 addopts = "-q"
 
 [tool.ruff]
