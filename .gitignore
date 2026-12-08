@@ -12,9 +12,9 @@ config/sources.private.yaml
 config/*.private.*
 
 # real data / outputs (never commit)
-data/
-output/
-outputs/
+/data/
+/output/
+/outputs/
 *.csv
 *.xlsx
 *.jsonl

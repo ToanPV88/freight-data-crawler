@@ -1,0 +1,268 @@
+{
+ "source": "Nghị quyết 202/2025/QH15 (34 tỉnh/thành từ 12/06/2025)",
+ "provinces": [
+  {
+   "id": "ha-noi",
+   "name": "Hà Nội",
+   "aliases": [
+    "HN",
+    "Hà Nội"
+   ]
+  },
+  {
+   "id": "hue",
+   "name": "Huế",
+   "aliases": [
+    "Thừa Thiên Huế"
+   ]
+  },
+  {
+   "id": "cao-bang",
+   "name": "Cao Bằng",
+   "aliases": []
+  },
+  {
+   "id": "dien-bien",
+   "name": "Điện Biên",
+   "aliases": []
+  },
+  {
+   "id": "ha-tinh",
+   "name": "Hà Tĩnh",
+   "aliases": []
+  },
+  {
+   "id": "lai-chau",
+   "name": "Lai Châu",
+   "aliases": []
+  },
+  {
+   "id": "lang-son",
+   "name": "Lạng Sơn",
+   "aliases": []
+  },
+  {
+   "id": "nghe-an",
+   "name": "Nghệ An",
+   "aliases": [
+    "Vinh"
+   ]
+  },
+  {
+   "id": "quang-ninh",
+   "name": "Quảng Ninh",
+   "aliases": []
+  },
+  {
+   "id": "son-la",
+   "name": "Sơn La",
+   "aliases": []
+  },
+  {
+   "id": "thanh-hoa",
+   "name": "Thanh Hóa",
+   "aliases": []
+  },
+  {
+   "id": "lao-cai",
+   "name": "Lào Cai",
+   "aliases": [
+    "Lào Cai",
+    "Yên Bái"
+   ]
+  },
+  {
+   "id": "thai-nguyen",
+   "name": "Thái Nguyên",
+   "aliases": [
+    "Bắc Kạn",
+    "Thái Nguyên"
+   ]
+  },
+  {
+   "id": "phu-tho",
+   "name": "Phú Thọ",
+   "aliases": [
+    "Hòa Bình",
+    "Phú Thọ",
+    "Vĩnh Phúc"
+   ]
+  },
+  {
+   "id": "bac-ninh",
+   "name": "Bắc Ninh",
+   "aliases": [
+    "Bắc Giang",
+    "Bắc Ninh"
+   ]
+  },
+  {
+   "id": "hung-yen",
+   "name": "Hưng Yên",
+   "aliases": [
+    "Hưng Yên",
+    "Thái Bình"
+   ]
+  },
+  {
+   "id": "hai-phong",
+   "name": "Hải Phòng",
+   "aliases": [
+    "Hải Dương",
+    "Hải Phòng"
+   ]
+  },
+  {
+   "id": "ninh-binh",
+   "name": "Ninh Bình",
+   "aliases": [
+    "Hà Nam",
+    "Nam Định",
+    "Ninh Bình"
+   ]
+  },
+  {
+   "id": "quang-tri",
+   "name": "Quảng Trị",
+   "aliases": [
+    "Quảng Bình",
+    "Quảng Trị"
+   ]
+  },
+  {
+   "id": "da-nang",
+   "name": "Đà Nẵng",
+   "aliases": [
+    "Quảng Nam",
+    "Đà Nẵng"
+   ]
+  },
+  {
+   "id": "quang-ngai",
+   "name": "Quảng Ngãi",
+   "aliases": [
+    "Kon Tum",
+    "Quảng Ngãi"
+   ]
+  },
+  {
+   "id": "gia-lai",
+   "name": "Gia Lai",
+   "aliases": [
+    "Bình Định",
+    "Gia Lai",
+    "Pleiku",
+    "Quy Nhơn"
+   ]
+  },
+  {
+   "id": "khanh-hoa",
+   "name": "Khánh Hòa",
+   "aliases": [
+    "Khánh Hòa",
+    "Nha Trang",
+    "Ninh Thuận"
+   ]
+  },
+  {
+   "id": "lam-dong",
+   "name": "Lâm Đồng",
+   "aliases": [
+    "Bình Thuận",
+    "Lâm Đồng",
+    "Đà Lạt",
+    "Đắk Nông"
+   ]
+  },
+  {
+   "id": "dak-lak",
+   "name": "Đắk Lắk",
+   "aliases": [
+    "Buôn Ma Thuột",
+    "Phú Yên",
+    "Đắk Lắk"
+   ]
+  },
+  {
+   "id": "ho-chi-minh",
+   "name": "TP. Hồ Chí Minh",
+   "aliases": [
+    "Bà Rịa – Vũng Tàu",
+    "Bình Dương",
+    "HCM",
+    "Sài Gòn",
+    "TP HCM",
+    "TP. Hồ Chí Minh"
+   ]
+  },
+  {
+   "id": "dong-nai",
+   "name": "Đồng Nai",
+   "aliases": [
+    "Biên Hòa",
+    "Bình Phước",
+    "Đồng Nai"
+   ]
+  },
+  {
+   "id": "tay-ninh",
+   "name": "Tây Ninh",
+   "aliases": [
+    "Long An",
+    "Tây Ninh"
+   ]
+  },
+  {
+   "id": "can-tho",
+   "name": "Cần Thơ",
+   "aliases": [
+    "Cần Thơ",
+    "Hậu Giang",
+    "Sóc Trăng"
+   ]
+  },
+  {
+   "id": "vinh-long",
+   "name": "Vĩnh Long",
+   "aliases": [
+    "Bến Tre",
+    "Trà Vinh",
+    "Vĩnh Long"
+   ]
+  },
+  {
+   "id": "dong-thap",
+   "name": "Đồng Tháp",
+   "aliases": [
+    "Tiền Giang",
+    "Đồng Tháp"
+   ]
+  },
+  {
+   "id": "ca-mau",
+   "name": "Cà Mau",
+   "aliases": [
+    "Bạc Liêu",
+    "Cà Mau"
+   ]
+  },
+  {
+   "id": "an-giang",
+   "name": "An Giang",
+   "aliases": [
+    "An Giang",
+    "Kiên Giang",
+    "Phú Quốc",
+    "Rạch Giá"
+   ]
+  },
+  {
+   "id": "tuyen-quang",
+   "name": "Tuyên Quang",
+   "aliases": [
+    "Hà Giang",
+    "Tuyên Quang"
+   ]
+  }
+ ]
+}
