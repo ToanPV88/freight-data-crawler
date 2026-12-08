@@ -1,0 +1,31 @@
+{
+  "_note": "SYNTHETIC DATA ONLY. Invented posts for tests and as a template. No real people, phones or companies.",
+  "pages": [
+    {
+      "next": "2",
+      "posts": [
+        {"id": "ex-001", "posted": "15 phút trước", "group": "Nhóm mẫu (giả lập)",
+         "text": "Cần xe 8 tấn chở máy móc từ Bắc Ninh đi Đà Nẵng. Hàng nặng 6 tấn, nguyên chuyến, cần gấp trong ngày."},
+        {"id": "ex-002", "posted": "40 phút trước", "group": "Nhóm mẫu (giả lập)",
+         "text": "Xe 15 tấn chiều về Hà Nội đi TP.HCM còn trống, nhận hàng ghép."},
+        {"id": "ex-003", "posted": "1 giờ trước", "group": "Nhóm mẫu (giả lập)",
+         "text": "Chuyên nhận vận chuyển hàng Bắc Nam giá rẻ, uy tín, liên hệ ngay."},
+        {"id": "ex-004", "posted": "2 giờ trước", "group": "Trang mẫu (giả lập)",
+         "text": "Thông báo mời chào giá dịch vụ vận chuyển hàng hóa năm 2027 (dữ liệu giả lập)."},
+        {"id": "ex-005", "posted": "3 giờ trước", "group": "Nhóm mẫu khác (giả lập)",
+         "text": "Cần xe 8 tấn chở máy móc từ Bắc Ninh đi Đà Nẵng. Hàng nặng 6 tấn, nguyên chuyến, cần gấp trong ngày."}
+      ]
+    },
+    {
+      "next": null,
+      "posts": [
+        {"id": "ex-006", "posted": "5 giờ trước", "group": "Nhóm mẫu (giả lập)",
+         "text": "Cần thuê xe tải 2 tấn chở nội thất từ Long An về Cần Thơ, khoảng 1,5 tấn hàng."},
+        {"id": "ex-007", "posted": "6 giờ trước", "group": "Nhóm mẫu (giả lập)",
+         "text": "Chúc cả nhóm một tuần làm việc hiệu quả."},
+        {"id": "ex-008", "posted": "10 ngày trước", "group": "Nhóm mẫu (giả lập)",
+         "text": "Cần xe chở hàng từ Hải Phòng đi Lào Cai (tin cũ, giả lập)."}
+      ]
+    }
+  ]
+}

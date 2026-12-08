@@ -1,0 +1,35 @@
+name: Health check
+# Daily check of the website API + crawler heartbeat (stale source, blocked, repeated 0 posts).
+# A failed run makes GitHub email the repository owner. Skips quietly until the secrets are set.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 0 * * *"  # 07:30 Asia/Ho_Chi_Minh (GitHub may delay scheduled runs)
+permissions:
+  contents: read
+concurrency:
+  group: health-check
+  cancel-in-progress: true
+jobs:
+  health:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt && pip install --no-deps -e .
+      - name: Check API and sources
+        env:
+          FREIGHT_API_BASE_URL: ${{ secrets.FREIGHT_API_BASE_URL }}
+          FREIGHT_API_KEY: ${{ secrets.FREIGHT_API_KEY }}
+        run: |
+          if [ -z "$FREIGHT_API_BASE_URL" ] || [ -z "$FREIGHT_API_KEY" ]; then
+            echo "::notice::Secrets not set yet, skipping"; exit 0; fi
+          python -m freight_crawler health --check-sources

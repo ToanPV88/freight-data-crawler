@@ -1,0 +1,13 @@
+{
+  "_note": "Synthetic sentences for classifier regression tests.",
+  "cases": [
+    {"text": "Cần xe 8 tấn chở máy móc từ Bắc Ninh đi Đà Nẵng, nguyên chuyến, cần gấp", "type": "CARGO_REQUEST", "flags": ["FULL_TRUCK_LOAD", "URGENT"]},
+    {"text": "Ai có xe chở 2 tấn nội thất Long An về Cần Thơ không", "type": "CARGO_REQUEST", "flags": []},
+    {"text": "Xin báo giá vận chuyển 3 pallet hàng ghép đi Hà Nội", "type": "CARGO_REQUEST", "flags": ["PARTIAL_LOAD"]},
+    {"text": "Xe 15 tấn chiều về Hà Nội đi TP.HCM còn trống", "type": "VEHICLE_AVAILABLE", "flags": ["RETURN_TRIP"]},
+    {"text": "Chuyên nhận vận chuyển hàng Bắc Nam giá rẻ uy tín", "type": "ADVERTISEMENT", "flags": []},
+    {"text": "Thông báo mời chào giá dịch vụ vận chuyển hàng hóa", "type": "TRANSPORT_TENDER", "flags": []},
+    {"text": "Chúc cả nhóm một tuần làm việc hiệu quả", "type": "IRRELEVANT", "flags": []},
+    {"text": "Cần xe gấp, chuyển khoản trước phí giữ chỗ", "type": "CARGO_REQUEST", "flags": ["URGENT", "SUSPICIOUS"]}
+  ]
+}

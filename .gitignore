@@ -1,0 +1,46 @@
+# secrets / auth (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+storage_state*.json
+cookies*
+*.har
+config/sources.private.yaml
+config/*.private.*
+
+# real data / outputs (never commit)
+/data/
+/output/
+/outputs/
+*.csv
+*.xlsx
+*.jsonl
+*.ndjson
+*.sqlite
+*.sqlite3
+*.db
+seen_posts.json
+screenshots/
+playwright-report/
+test-results/
+summary*.json
+
+# python / tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+.DS_Store

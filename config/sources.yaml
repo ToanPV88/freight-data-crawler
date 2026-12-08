@@ -1,0 +1,193 @@
+# Source Registry (public). Live values (last_success_at, last_error_at) come from the API: GET /sources.
+# Rules:
+# - Unresearched sources stay NOT_RESEARCHED. Do not assume any source has an API or allows crawling.
+# - enabled: true only for statuses ACCESS_VERIFIED/IMPLEMENTING/TESTING/ACTIVE with verified access_permission.
+# - schedule other than "manual" only for ACTIVE sources.
+# - Closed groups, strategic sources and production-only settings must NOT be listed here: use the private overlay
+#   file (env CRAWLER_SOURCES_OVERLAY), kept outside Git.
+# - verification_status "PRELIMINARY_YYYY-MM-DD" = quick manual check by the website team; Codex must re-verify.
+sources:
+  - source_id: example
+    source_name: Example (synthetic data)
+    source_url: https://example.com
+    category: test
+    integration_method: fixture
+    access_permission: ALLOWED
+    terms_of_use: Synthetic fixtures in this repository.
+    cost: "0"
+    priority: P3
+    implementation_status: TESTING
+    verification_status: N/A
+    enabled: true
+    test_only: true
+    adapter: freight_crawler.sources.example.adapter:ExampleAdapter
+    schedule: manual
+    max_age_hours: 168
+    max_pages: 5
+    rate_limit_per_minute: 60
+    timeout_seconds: 120
+    notes: Reference adapter for Codex. Never counts as a real integration.
+
+  # ---------- Nhóm 1: sàn giao dịch vận tải ----------
+  - source_id: xetimhang
+    source_name: Xetimhang.vn
+    source_url: https://xetimhang.vn
+    category: marketplace
+    integration_method: none
+    access_permission: NOT_ALLOWED
+    terms_of_use: robots.txt disallows automated agents (checked 2026-12-07). Ask the site owner for an official API or written permission.
+    priority: P0
+    implementation_status: NOT_PERMITTED
+    verification_status: PRELIMINARY_2026-12-07
+    notes: Many real "hàng tìm xe" posts. Until permission exists, staff read it manually and paste posts into the website admin.
+  - source_id: timhangnhanh
+    source_name: Tìm Hàng Nhanh
+    category: marketplace
+    integration_method: none
+    priority: P0
+    implementation_status: RESEARCHING
+    verification_status: PRELIMINARY_2026-12-08
+    notes: Mobile app, no public web listing found in the preliminary check. Research official API / partner program / terms.
+  - source_id: vtgo
+    source_name: VTGO
+    source_url: https://vtgo.vn
+    category: marketplace
+    integration_method: none
+    authentication_required: true
+    priority: P0
+    implementation_status: AUTH_REQUIRED
+    verification_status: PRELIMINARY_2026-12-08
+    notes: Mobile apps (shipper / carrier / driver) with accounts; website is a landing page, no public order list or public API found. Only path is an official data/API agreement with the company.
+  - source_id: xgo
+    source_name: XGo
+    category: marketplace
+    integration_method: none
+    priority: P0
+    implementation_status: RESEARCHING
+    verification_status: PRELIMINARY_2026-12-08
+    notes: Mobile app in the preliminary check. Research official API / terms.
+  - source_id: other_marketplaces
+    source_name: Other Vietnamese freight marketplaces (to be discovered)
+    category: marketplace
+    integration_method: none
+    priority: P0
+    implementation_status: NOT_RESEARCHED
+
+  # ---------- Nhóm 2: mạng xã hội ----------
+  - source_id: facebook_groups
+    source_name: Facebook Groups
+    source_url: https://www.facebook.com
+    category: social
+    integration_method: manual
+    authentication_required: true
+    access_permission: NOT_ALLOWED
+    terms_of_use: Meta removed the Groups API (2024); automated collection is prohibited by Meta terms.
+    priority: P1
+    implementation_status: NOT_PERMITTED
+    verification_status: PRELIMINARY_2026-12-06
+    notes: No adapter. Manual only (staff paste posts into the website admin). Do not automate accounts or scrape.
+  - source_id: zalo_groups
+    source_name: Zalo Groups
+    source_url: https://zalo.me
+    category: social
+    integration_method: manual
+    authentication_required: true
+    access_permission: NOT_ALLOWED
+    priority: P1
+    implementation_status: NOT_PERMITTED
+    verification_status: PRELIMINARY_2026-12-07
+    notes: No public API for group messages. Manual/forward only. Do not automate personal accounts or multi-account tools.
+  - source_id: telegram_groups
+    source_name: Telegram groups/channels
+    source_url: https://telegram.org
+    category: social
+    integration_method: none
+    priority: P1
+    implementation_status: NOT_RESEARCHED
+    notes: Candidate method to research - an official Bot API bot added to a group by its admin, with the admin's consent.
+  - source_id: linkedin_groups
+    source_name: LinkedIn Groups
+    category: social
+    integration_method: none
+    priority: P2
+    implementation_status: NOT_RESEARCHED
+
+  # ---------- Nhóm 3: website ----------
+  - source_id: classifieds_vn
+    source_name: Vietnamese classifieds sites
+    category: website
+    integration_method: none
+    priority: P2
+    implementation_status: RESEARCHING
+    verification_status: PRELIMINARY_2026-12-07
+    notes: Several general classifieds and forums were checked and not kept (few shipper requests or not readable automatically). Re-verify per site before any work.
+  - source_id: logistics_sites
+    source_name: Logistics / truck-hire request websites
+    category: website
+    integration_method: none
+    priority: P2
+    implementation_status: NOT_RESEARCHED
+  - source_id: industrial_park_sites
+    source_name: Industrial park websites
+    category: website
+    integration_method: none
+    priority: P2
+    implementation_status: NOT_RESEARCHED
+  - source_id: import_export_sites
+    source_name: Import-export websites
+    category: website
+    integration_method: none
+    priority: P2
+    implementation_status: NOT_RESEARCHED
+
+  # ---------- Nhóm 4: đấu thầu ----------
+  - source_id: muasamcong
+    source_name: Hệ thống mạng đấu thầu quốc gia (muasamcong)
+    source_url: https://muasamcong.mof.gov.vn
+    category: tender
+    integration_method: none
+    access_permission: NOT_ALLOWED
+    terms_of_use: Search is protected by reCAPTCHA and automated readers get error pages (checked 2026-12-07).
+    priority: P2
+    implementation_status: BLOCKED
+    verification_status: PRELIMINARY_2026-12-07
+    notes: Research whether an official open-data feed/API exists. Do not bypass the CAPTCHA.
+  - source_id: baodauthau
+    source_name: Báo Đấu thầu - Thông báo mời thầu
+    source_url: https://baodauthau.vn
+    category: tender
+    integration_method: website-internal
+    access_permission: ALLOWED_WITH_LIMITS
+    priority: P2
+    implementation_status: ACTIVE
+    verification_status: VERIFIED_2026-12-07
+    notes: Already collected by the website itself (own scheduler). Do not duplicate here unless the website job is retired.
+  - source_id: rfq_notices
+    source_name: Corporate requests for quotation (transport)
+    category: tender
+    integration_method: none
+    priority: P2
+    implementation_status: NOT_RESEARCHED
+
+  # ---------- Nhóm 5: khác ----------
+  - source_id: google_alerts_rss
+    source_name: Google Alerts RSS feeds
+    category: other
+    integration_method: website-internal
+    access_permission: ALLOWED
+    priority: P3
+    implementation_status: ACTIVE
+    verification_status: VERIFIED_2026-12-08
+    notes: Already read by the website itself (feeds managed in its admin). Results so far are mostly ads/news.
+  - source_id: email_alerts
+    source_name: Email alerts the company subscribes to
+    category: other
+    integration_method: none
+    priority: P3
+    implementation_status: NOT_RESEARCHED
+  - source_id: official_integrations
+    source_name: Official APIs / webhooks offered by data providers
+    category: other
+    integration_method: none
+    priority: P1
+    implementation_status: NOT_RESEARCHED

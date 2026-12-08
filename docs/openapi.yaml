@@ -1,0 +1,239 @@
+openapi: 3.1.0
+info:
+  title: Freight crawler ingestion API
+  version: "1.0"
+  description: >
+    Internal API of the website that receives data from freight-data-crawler. Implemented in the website's
+    Cloudflare Worker. See docs/api-contract.md for rules (dedup, notification, retry).
+servers:
+  - url: "{base}/api/internal/crawler/v1"
+    variables:
+      base:
+        default: https://example.invalid
+        description: FREIGHT_API_BASE_URL
+security:
+  - bearer: []
+paths:
+  /health:
+    get:
+      summary: API and database health
+      responses:
+        "200": {description: OK, content: {application/json: {schema: {$ref: "#/components/schemas/Health"}}}}
+        "401": {$ref: "#/components/responses/Error"}
+        "503": {$ref: "#/components/responses/Error"}
+  /leads/import:
+    post:
+      summary: Import a batch of freight leads (idempotent per source_id + external_id)
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/ImportRequest"}}}
+      responses:
+        "200": {description: Per-item results, content: {application/json: {schema: {$ref: "#/components/schemas/ImportResponse"}}}}
+        "400": {$ref: "#/components/responses/Error"}
+        "401": {$ref: "#/components/responses/Error"}
+        "413": {$ref: "#/components/responses/Error"}
+        "415": {$ref: "#/components/responses/Error"}
+        "422": {$ref: "#/components/responses/Error"}
+        "429": {$ref: "#/components/responses/Error"}
+        "503": {description: All items retryable or server error, content: {application/json: {schema: {oneOf: [{$ref: "#/components/schemas/ImportResponse"}, {$ref: "#/components/schemas/Error"}]}}}}
+  /runs:
+    post:
+      summary: Create or update a crawler run report (same run_id updates)
+      requestBody:
+        required: true
+        content: {application/json: {schema: {$ref: "#/components/schemas/RunReport"}}}
+      responses:
+        "200": {description: Updated, content: {application/json: {schema: {$ref: "#/components/schemas/Ok"}}}}
+        "201": {description: Created, content: {application/json: {schema: {$ref: "#/components/schemas/Ok"}}}}
+        "409": {$ref: "#/components/responses/Error"}
+        "422": {$ref: "#/components/responses/Error"}
+  /checkpoints:
+    get:
+      summary: Read a source checkpoint
+      parameters:
+        - {name: source_id, in: query, required: true, schema: {$ref: "#/components/schemas/SourceId"}}
+      responses:
+        "200": {description: Checkpoint (version 0 and checkpoint null when none), content: {application/json: {schema: {$ref: "#/components/schemas/Checkpoint"}}}}
+        "422": {$ref: "#/components/responses/Error"}
+    post:
+      summary: Save a checkpoint with optimistic locking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [source_id, checkpoint]
+              properties:
+                source_id: {$ref: "#/components/schemas/SourceId"}
+                checkpoint: {type: object, description: "JSON object, max 4 KB, no personal data"}
+                expected_version: {type: [integer, "null"], minimum: 0}
+                run_id: {type: string, maxLength: 100}
+      responses:
+        "200": {description: Saved, content: {application/json: {schema: {type: object, properties: {source_id: {type: string}, version: {type: integer}, updated_at: {type: string, format: date-time}}}}}}
+        "409": {$ref: "#/components/responses/Error"}
+        "413": {$ref: "#/components/responses/Error"}
+        "422": {$ref: "#/components/responses/Error"}
+  /sources:
+    get:
+      summary: Monitoring data per source (last 14 days)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sources: {type: array, items: {$ref: "#/components/schemas/SourceStatus"}}
+                  notify: {type: object, properties: {max_age_hours: {type: integer}, undated: {type: boolean}}}
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer, description: "FREIGHT_API_KEY (crawler-only key, min 24 chars)"}
+  responses:
+    Error:
+      description: Error (code only, never item data)
+      content: {application/json: {schema: {$ref: "#/components/schemas/Error"}}}
+  schemas:
+    SourceId: {type: string, pattern: "^[a-z0-9][a-z0-9_-]{1,39}$"}
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: {type: string, examples: [unauthorized, batch_too_large, checkpoint_version_conflict, rate_limited]}
+        retryable: {type: boolean}
+        max_batch: {type: integer}
+        current_version: {type: integer}
+        retry_after_seconds: {type: integer}
+        supported: {}
+    Ok: {type: object, properties: {ok: {type: boolean}, run_id: {type: string}, status: {type: string}}}
+    Health:
+      type: object
+      properties:
+        ok: {type: boolean}
+        api_version: {type: string}
+        environment: {type: string, enum: [local, staging, production]}
+        db: {type: boolean}
+        time: {type: string, format: date-time}
+        limits: {type: object, properties: {max_batch: {type: integer}, max_body_bytes: {type: integer}, rate_per_minute: {type: integer}}}
+    ImportRequest:
+      type: object
+      required: [schema_version, source_id, items]
+      properties:
+        schema_version: {type: string, pattern: "^1(\\.\\d+)?$", examples: ["1.0"]}
+        source_id: {$ref: "#/components/schemas/SourceId"}
+        run_id: {type: string, maxLength: 100}
+        dry_run: {type: boolean, default: false}
+        test: {type: boolean, default: false, description: "Synthetic data: never notified; refused by production unless dry_run"}
+        max_age_hours: {type: integer, minimum: 1, maximum: 2160, default: 168}
+        items: {type: array, maxItems: 100, items: {$ref: "#/components/schemas/Lead"}}
+    Lead:
+      type: object
+      required: [external_id, source_url]
+      description: "At least one of title/content. Unknown values: omit or null. Never guessed."
+      properties:
+        external_id: {type: string, maxLength: 200}
+        source_url: {type: string, format: uri, maxLength: 1000}
+        source_name: {type: [string, "null"], maxLength: 120}
+        source_type: {type: [string, "null"], maxLength: 40}
+        group_name: {type: [string, "null"], maxLength: 200}
+        group_url: {type: [string, "null"], format: uri}
+        lead_type: {type: string, enum: [CARGO_REQUEST, VEHICLE_AVAILABLE, TRANSPORT_TENDER, ADVERTISEMENT, IRRELEVANT, UNKNOWN], default: UNKNOWN}
+        flags: {type: array, uniqueItems: true, items: {type: string, enum: [FULL_TRUCK_LOAD, PARTIAL_LOAD, RETURN_TRIP, URGENT, SUSPICIOUS]}}
+        title: {type: [string, "null"], maxLength: 300}
+        content: {type: [string, "null"], maxLength: 5000}
+        origin_province: {type: [string, "null"], maxLength: 80}
+        origin_district: {type: [string, "null"], maxLength: 80}
+        origin_address: {type: [string, "null"], maxLength: 300}
+        destination_province: {type: [string, "null"], maxLength: 80}
+        destination_district: {type: [string, "null"], maxLength: 80}
+        destination_address: {type: [string, "null"], maxLength: 300}
+        cargo_type: {type: [string, "null"], maxLength: 120}
+        cargo_weight_kg: {type: [number, "null"], minimum: 0, maximum: 1000000}
+        cargo_volume_m3: {type: [number, "null"], minimum: 0, maximum: 10000}
+        vehicle_type: {type: [string, "null"], maxLength: 80}
+        vehicle_capacity_tons: {type: [number, "null"], minimum: 0, maximum: 200}
+        vehicle_quantity: {type: [number, "null"], minimum: 0, maximum: 1000}
+        transport_date: {type: [string, "null"], maxLength: 40}
+        pickup_time: {type: [string, "null"], maxLength: 40}
+        expected_price: {type: [number, "null"], minimum: 0}
+        currency: {type: [string, "null"], maxLength: 8}
+        distance_km: {type: [number, "null"], minimum: 0, maximum: 5000}
+        urgency: {type: [string, "null"], maxLength: 20}
+        contact_name: {type: [string, "null"], maxLength: 120}
+        contact_phone: {type: [string, "null"], maxLength: 40}
+        contact_channel: {type: [string, "null"], maxLength: 40}
+        contact_url: {type: [string, "null"], format: uri}
+        posted_at: {type: [string, "null"], format: date-time}
+        crawled_at: {type: [string, "null"], format: date-time}
+        first_seen_at: {type: [string, "null"], format: date-time}
+        last_seen_at: {type: [string, "null"], format: date-time}
+        updated_at: {type: [string, "null"], format: date-time}
+        expires_at: {type: [string, "null"], format: date-time}
+        fingerprint: {type: [string, "null"], maxLength: 64}
+        status: {type: [string, "null"], maxLength: 20}
+        confidence_score: {type: [number, "null"], minimum: 0, maximum: 1}
+    ItemResult:
+      type: object
+      properties:
+        index: {type: integer}
+        external_id: {type: [string, "null"]}
+        status: {type: string, enum: [inserted, updated, duplicate, expired, filtered, rejected, retryable]}
+        id: {type: integer}
+        code: {type: string}
+        field: {type: string}
+        retryable: {type: boolean}
+    ImportResponse:
+      type: object
+      properties:
+        api_version: {type: string}
+        run_id: {type: [string, "null"]}
+        dry_run: {type: boolean}
+        received_count: {type: integer}
+        inserted_count: {type: integer}
+        updated_count: {type: integer}
+        duplicate_count: {type: integer}
+        rejected_count: {type: integer}
+        retryable_count: {type: integer}
+        expired_count: {type: integer}
+        filtered_count: {type: integer}
+        notification: {type: [object, "null"], properties: {sent: {type: integer}, failed: {type: integer}, unknown: {type: integer}, skipped: {type: integer}}}
+        results: {type: array, items: {$ref: "#/components/schemas/ItemResult"}}
+        errors: {type: array, items: {$ref: "#/components/schemas/ItemResult"}}
+    RunReport:
+      type: object
+      required: [source_id, run_id, status]
+      properties:
+        source_id: {$ref: "#/components/schemas/SourceId"}
+        run_id: {type: string, maxLength: 100}
+        status: {type: string, enum: [running, success, partial, failed, blocked]}
+        started_at: {type: string, format: date-time}
+        finished_at: {type: [string, "null"], format: date-time}
+        dry_run: {type: boolean}
+        stats: {type: object, additionalProperties: {type: number}}
+        error_code: {type: [string, "null"], maxLength: 60}
+        error_message: {type: [string, "null"], maxLength: 150}
+    Checkpoint:
+      type: object
+      properties:
+        source_id: {type: string}
+        version: {type: integer}
+        checkpoint: {type: [object, "null"]}
+        updated_at: {type: [string, "null"], format: date-time}
+        run_id: {type: [string, "null"]}
+    SourceStatus:
+      type: object
+      properties:
+        source_id: {type: string}
+        last_run_at: {type: [string, "null"]}
+        last_status: {type: [string, "null"]}
+        last_success_at: {type: [string, "null"]}
+        last_error_at: {type: [string, "null"]}
+        last_error: {type: [string, "null"]}
+        runs_14d: {type: integer}
+        success_rate_14d: {type: [number, "null"]}
+        last_stats: {type: object}
+        consecutive_zero_fetch: {type: boolean}
+        expected_interval_minutes: {type: [integer, "null"]}
+        checkpoint_version: {type: integer}
+        checkpoint_updated_at: {type: [string, "null"]}

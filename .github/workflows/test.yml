@@ -1,0 +1,35 @@
+name: Test
+# Runs on pull requests (including forks) WITHOUT any secrets. Never use pull_request_target here.
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt && pip install --no-deps -e .
+      - name: Lint
+        run: ruff check src tests scripts
+      - name: Secret and data scan (public repository rules)
+        run: python scripts/check_public_repo.py
+      - name: Unit + integration tests (synthetic data, in-memory API)
+        run: pytest
+      - name: Config and offline dry-run of the example source
+        run: |
+          python -m freight_crawler validate-config
+          python -m freight_crawler run --source example --dry-run --offline
