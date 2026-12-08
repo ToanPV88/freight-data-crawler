@@ -16,7 +16,7 @@ python -m freight_crawler list-sources
 python -m freight_crawler run --source example --dry-run --offline
 ```
 
-Tài liệu: [AGENTS.md](AGENTS.md) · [Bàn giao](docs/CODEX_HANDOVER.md) · [Kiến trúc](docs/architecture.md) · [API](docs/api-contract.md) ([OpenAPI](docs/openapi.yaml)) · [Viết adapter](docs/source-adapter-guide.md) · [Nguồn](docs/source-registry.md) · [Triển khai](docs/deployment-guide.md) · [Sự cố](docs/troubleshooting.md) · [Bảo mật](docs/security.md) · [Lộ trình](docs/roadmap.md)
+Tài liệu: [AGENTS.md](AGENTS.md) · [Bàn giao](docs/HANDOVER.md) · [Kiến trúc](docs/architecture.md) · [API](docs/api-contract.md) ([OpenAPI](docs/openapi.yaml)) · [Viết adapter](docs/source-adapter-guide.md) · [Nguồn](docs/source-registry.md) · [Triển khai](docs/deployment-guide.md) · [Sự cố](docs/troubleshooting.md) · [Bảo mật](docs/security.md) · [Lộ trình](docs/roadmap.md)
 
 ## Nguyên tắc
 
