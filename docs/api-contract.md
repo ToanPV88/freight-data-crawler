@@ -97,7 +97,7 @@ Trạng thái từng item:
 | `updated` | Cùng `source_id`+`external_id`, nội dung đổi (bài đã sửa). Không báo lại. | — |
 | `duplicate` | Đã có: cùng `external_id` (`code` trống), trùng trong lô (`duplicate_in_batch`), cùng link (`same_url`), cùng nội dung + tuyến ở nguồn khác trong 30 ngày (`same_content`), hoặc hai lần ghi song song (`concurrent_insert`) | — |
 | `expired` | `expires_at` đã qua hoặc `posted_at` cũ hơn `max_age_hours`. Không lưu. | — |
-| `filtered` | `ADVERTISEMENT`/`IRRELEVANT`: lưu 14 ngày ở mục "Tin bị loại" để người duyệt xem, không báo | — |
+| `filtered` | `ADVERTISEMENT`/`IRRELEVANT`: không lưu (chỉ đếm vào số liệu lần chạy), không báo | — |
 | `rejected` | Dữ liệu sai (`code`: `missing_external_id`, `missing_source_url`, `missing_text`, `invalid_field` + `field`, `invalid_item`) | Sửa adapter, **không** gửi lại nguyên trạng |
 | `retryable` | Lỗi lưu tạm thời (`storage_error`) | Gửi lại **chỉ** các item này |
 
@@ -168,4 +168,4 @@ Xem `src/freight_crawler/models/freight_lead.py` (Pydantic, `schema_version` 1.0
 
 `lead_type`: `CARGO_REQUEST` (P0), `VEHICLE_AVAILABLE` (P1), `TRANSPORT_TENDER` (P2), `ADVERTISEMENT`, `IRRELEVANT`, `UNKNOWN`. `flags`: `FULL_TRUCK_LOAD`, `PARTIAL_LOAD`, `RETURN_TRIP`, `URGENT`, `SUSPICIOUS`.
 
-Lưu giữ phía website: tin 60 ngày, tin bị loại 14 ngày, lần chạy 90 ngày. Không có API đọc lại nội dung tin (crawler không cần).
+Lưu giữ phía website: tin 60 ngày, tin bị loại không lưu, lần chạy 90 ngày. Không có API đọc lại nội dung tin (crawler không cần).
